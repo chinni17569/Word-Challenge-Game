@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prasanna's Word Challenge</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fce7f3, #dbeafe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 15px 0;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #4f46e5;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #score {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .congratulations {
+            font-size: 32px;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-box">
+
+        <h1>🎮 Word Challenge</h1>
+
+        <div id="game">
+
+            <p id="hint"></p>
+
+            <p id="letters"></p>
+
+            <input
+                type="text"
+                id="answer"
+                placeholder="Enter your answer"
+                autocomplete="off"
+            >
+
+            <div>
+                <button onclick="checkAnswer()">Submit</button>
+
+                <button
+                    onclick="nextQuestion()"
+                    id="nextBtn"
+                    style="display:none"
+                >
+                    Next Question
+                </button>
+
+                <button onclick="resetGame()">Restart</button>
+            </div>
+
+            <p id="message"></p>
+
+            <p id="score">Score: 0</p>
+
+        </div>
+
+        <div id="finish" style="display:none">
+            <p class="congratulations">Congratulations! 🎉</p>
+            <button onclick="resetGame()">Restart</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        const questions = [
+            {
+                hint: "A language used to build websites",
+                answer: "html"
+            },
+            {
+                hint: "A programming language named after a snake",
+                answer: "python"
+            },
+            {
+                hint: "A language used for website styling",
+                answer: "css"
+            },
+            {
+                hint: "A popular programming language",
+                answer: "java"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let points = 0;
+
+        function showQuestion() {
+
+            document.getElementById("hint").innerText =
+                "Hint: " + questions[currentQuestion].hint;
+
+            document.getElementById("letters").innerText =
+                "How many letters? " +
+                questions[currentQuestion].answer.length;
+
+            document.getElementById("answer").value = "";
+
+            document.getElementById("message").innerText = "";
+
+            document.getElementById("nextBtn").style.display = "none";
+        }
+
+        function checkAnswer() {
+
+            let answer = document.getElementById("answer")
+                .value.trim().toLowerCase();
+
+            if (answer === questions[currentQuestion].answer) {
+
+                points++;
+
+                document.getElementById("message").innerText =
+                    "Correct! Well done!";
+
+                document.getElementById("score").innerText =
+                    "Score: " + points;
+
+                document.getElementById("nextBtn").style.display =
+                    "inline-block";
+
+            } else {
+
+                document.getElementById("message").innerText =
+                    "Wrong answer. Try again!";
+
+            }
+        }
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion();
+
+            } else {
+
+                document.getElementById("game").style.display = "none";
+
+                document.getElementById("finish").style.display = "block";
+
+            }
+        }
+
+        function resetGame() {
+
+            currentQuestion = 0;
+            points = 0;
+
+            document.getElementById("game").style.display = "block";
+
+            document.getElementById("finish").style.display = "none";
+
+            document.getElementById("score").innerText = "Score: 0";
+
+            showQuestion();
+        }
+
+        showQuestion();
+
+    </script>
+
+</body>
+</html>
